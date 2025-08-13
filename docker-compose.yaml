@@ -1,0 +1,33 @@
+version: "3.8"
+services:
+  local_transformers:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hf_server
+    volumes:
+      - ./:/app:Z
+      - ./logs:/app/logs:Z
+
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - hf_network
+    command:
+      - "uvicorn"
+      - "main:app"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--log-level"
+      - "info"
+      - "--reload" # Remove in production
+      - "--workers"
+      - "6"
+    ports:
+      - "8000:8000"
+networks:
+  hf_network:
+    driver: bridge

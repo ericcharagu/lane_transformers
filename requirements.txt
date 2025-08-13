@@ -1,0 +1,7 @@
+loguru
+transformers
+accelerate
+fastapi
+soundfile
+pydantic
+uvicorn
